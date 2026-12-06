@@ -1,3 +1,40 @@
+/* Gelasio (SIL OFL 1.1, see fonts/OFL.txt): metric-compatible with Georgia, self-hosted so headings look the same on every OS. */
+@font-face {
+    font-family: "Gelasio";
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url("fonts/gelasio-400-latin.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+    font-family: "Gelasio";
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url("fonts/gelasio-400-latin-ext.woff2") format("woff2");
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+    font-family: "Gelasio";
+    font-style: italic;
+    font-weight: 400;
+    font-display: swap;
+    src: url("fonts/gelasio-400-italic-latin.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+    font-family: "Gelasio";
+    font-style: italic;
+    font-weight: 400;
+    font-display: swap;
+    src: url("fonts/gelasio-400-italic-latin-ext.woff2") format("woff2");
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
 :root {
     color-scheme: light;
     --paper: #fff;
@@ -8,7 +45,8 @@
     --accent: #924531;
     --accent-dark: #763726;
     --line: #e3ded7;
-    --display: Georgia, "Times New Roman", serif;
+    --line-strong: #b98976;
+    --display: "Gelasio", Georgia, "Times New Roman", serif;
     --mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
     --shell: 1120px;
     --gutter: clamp(24px, 5vw, 72px);
@@ -16,7 +54,10 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 
-html { scroll-behavior: smooth; }
+html {
+    scroll-behavior: smooth;
+    scrollbar-color: #cdbfb2 var(--paper);
+}
 
 body {
     margin: 0;
@@ -37,6 +78,14 @@ a { color: inherit; }
 }
 
 ::selection { background: #e6c9b5; color: var(--ink); }
+
+.sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+.icon {
+    flex: 0 0 auto;
+    width: 1em;
+    height: 1em;
+}
 
 [id] { scroll-margin-top: 24px; }
 
@@ -66,29 +115,15 @@ a { color: inherit; }
     text-transform: uppercase;
 }
 
-.hero-kicker {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin-bottom: 22px;
-}
-
-.hero-kicker span {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: var(--accent);
-}
-
 h1, h2, h3 {
     font-family: var(--display);
     font-weight: 400;
 }
 
 h1 {
-    font-size: clamp(4rem, 9.3vw, 8.25rem);
-    line-height: .95;
-    letter-spacing: -.06em;
+    font-size: clamp(3.6rem, 8vw, 6rem);
+    line-height: .98;
+    letter-spacing: -.04em;
 }
 
 h1 em {
@@ -131,14 +166,17 @@ h1 em {
     color: var(--paper);
 }
 
+.button { transition: background-color .2s ease-out; }
 .button:hover { background: var(--accent-dark); }
-.button span, .text-link span { font-size: 1.06em; }
+.button:active { transform: translateY(1px); }
 
 .text-link {
     color: var(--accent-dark);
     text-decoration: underline;
-    text-decoration-color: #b98976;
+    text-decoration-color: var(--line-strong);
     text-underline-offset: .25em;
+    min-height: 32px;
+    transition: text-decoration-color .2s ease-out;
 }
 
 .text-link:hover { text-decoration-color: currentColor; }
@@ -185,19 +223,11 @@ h1 em {
 
 .split > * { min-width: 0; }
 
-.section-label {
-    display: flex;
-    align-items: center;
-    gap: 11px;
-    margin-bottom: 16px;
-}
-
-.section-label span { color: var(--accent); font-weight: 700; }
-
 h2 {
     font-size: clamp(2.7rem, 5.1vw, 5rem);
-    line-height: .98;
-    letter-spacing: -.05em;
+    line-height: 1;
+    letter-spacing: -.04em;
+    text-wrap: balance;
 }
 
 .section-intro > p:not(.eyebrow) {
@@ -290,7 +320,7 @@ h2 {
 }
 
 .string-illustrations img { width: 100%; height: auto; }
-.string-illustrations figcaption { margin-top: 4px; font-size: .65rem; }
+.string-illustrations figcaption { margin-top: 4px; font-size: .72rem; }
 
 .next-band {
     border-block: 1px solid var(--line);
@@ -321,14 +351,18 @@ h2 {
 .next-copy strong { color: var(--ink); font-weight: 650; }
 .next-copy .text-link { margin-top: 18px; }
 
+/* Every Feynman diagram: same size, same weight, always in flow, never behind text. */
 feynman-diagram {
     display: block;
+    width: min(100%, 300px);
     aspect-ratio: 408 / 170;
+    margin-top: 36px;
+    opacity: .64;
     --diagram-ink: #867c72;
     --diagram-accent: var(--accent);
 }
 
-.projects-heading, .cv-intro, .footer-inner {
+.projects-heading {
     position: relative;
     isolation: isolate;
 }
@@ -346,25 +380,12 @@ feynman-diagram {
 
 .next-inner feynman-diagram {
     grid-area: diagram;
-    width: min(82%, 270px);
-    opacity: .66;
+    margin-top: 20px;
 }
 
 #cv { border-top: 0; }
 
-.research-illustration {
-    width: min(78%, 275px);
-    margin-top: 30px;
-    opacity: .57;
-    --diagram-delay: .75s;
-}
-
-.cv-intro feynman-diagram {
-    width: min(92%, 350px);
-    margin-top: 42px;
-    opacity: .57;
-    --diagram-delay: .75s;
-}
+.research-illustration, .cv-intro feynman-diagram { --diagram-delay: .75s; }
 
 .cv-group {
     padding-block: 15px 21px;
@@ -419,17 +440,21 @@ feynman-diagram {
 .footer-inner {
     display: grid;
     grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    grid-template-areas:
+        "copy diagram"
+        "copy aside";
     align-items: end;
     gap: 28px 40px;
     padding-block: clamp(45px, 6vw, 76px);
 }
 
+.footer-copy { grid-area: copy; }
+
 .footer-inner feynman-diagram {
-    position: absolute;
-    z-index: -1;
-    inset: 9% 6% auto auto;
-    width: min(33%, 345px);
-    opacity: .48;
+    grid-area: diagram;
+    justify-self: end;
+    align-self: start;
+    margin-top: 0;
     --diagram-delay: 1.65s;
 }
 
@@ -441,7 +466,10 @@ feynman-diagram {
 }
 
 .email-link {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    gap: .45em;
+    min-height: 44px;
     margin-top: 12px;
     color: var(--accent-dark);
     font-weight: 650;
@@ -449,25 +477,30 @@ feynman-diagram {
     text-underline-offset: .22em;
 }
 
-.footer-aside { justify-self: end; }
-
-.phone-link {
-    display: inline-block;
-    margin-top: 5px;
-    color: var(--muted);
-    font-size: .88rem;
-    text-decoration-thickness: 1px;
-    text-underline-offset: .2em;
-}
+.footer-aside { grid-area: aside; justify-self: end; }
 
 .social-links {
-    gap: 6px 15px;
-    margin-top: 12px;
+    gap: 0 4px;
+    margin: 6px 0 0 -8px;
     font-size: .85rem;
     font-weight: 620;
 }
 
 .social-links a, .footer-bottom a { text-decoration: none; }
+
+.social-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding-inline: 8px;
+}
+
+.footer-bottom > a {
+    display: inline-flex;
+    align-items: center;
+    gap: .35em;
+    min-height: 32px;
+}
 .social-links a:hover, .footer-bottom a:hover { color: var(--accent); }
 
 .footer-bottom {
@@ -515,10 +548,11 @@ feynman-diagram {
     .section-intro h2 br { display: none; }
 
     .black-hole {
-        inset: -20px 0 auto auto;
-        width: min(40%, 205px);
+        position: static;
+        width: min(48%, 190px);
+        margin: 14px 0 0 auto;
         transform: none;
-        opacity: .53;
+        opacity: .6;
     }
 
     .thesis-project { grid-template-columns: minmax(0, 1fr); }
@@ -533,31 +567,11 @@ feynman-diagram {
         row-gap: 24px;
     }
 
-    .next-inner feynman-diagram {
-        justify-self: center;
-        width: min(86%, 320px);
-    }
+    feynman-diagram { width: min(80%, 280px); margin-top: 24px; }
+    .next-inner feynman-diagram { margin-top: 4px; }
 
-    .research-illustration {
-        width: min(56%, 210px);
-        margin-top: 15px;
-    }
-
-    .cv-intro feynman-diagram {
-        position: absolute;
-        z-index: -1;
-        inset: -22px 0 auto auto;
-        width: min(40%, 230px);
-        margin-top: 0;
-        opacity: .34;
-    }
-
-    .footer-inner feynman-diagram {
-        inset: 16px 0 auto auto;
-        width: min(43%, 230px);
-        opacity: .38;
-    }
-
+    .footer-inner { grid-template-areas: "copy" "aside" "diagram"; }
+    .footer-inner feynman-diagram { justify-self: start; margin-top: 8px; }
     .footer-aside { justify-self: start; }
 }
 
@@ -574,4 +588,15 @@ feynman-diagram {
 
 @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
+    .button, .text-link { transition: none; }
+}
+
+/* A CV people print: drop decoration, keep content and URLs */
+@media print {
+    body { background: none; font-size: 10.5pt; }
+    .solar-orbits, .black-hole, feynman-diagram, .hero-actions, .footer-bottom > a { display: none !important; }
+    .section, .next-band, .site-footer { padding-block: 18pt; background: none; break-inside: avoid-page; }
+    .split { grid-template-columns: .6fr 1.4fr; }
+    .research-row, .project, .cv-entry { break-inside: avoid; }
+    .project a[href^="http"]::after, .social-links a::after { content: " (" attr(href) ")"; font-weight: 400; font-size: .85em; }
 }
